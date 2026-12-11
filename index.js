@@ -25,30 +25,30 @@ let userSchema = mongoose.Schema({
     },
 }, { timestamps: true });
 
-let userModel = mongoose.model("users",userSchema);
-app.post("/register",(req,res)=>{
-    let body=req.body;
+let userModel = mongoose.model("users", userSchema);
+app.post("/register", (req, res) => {
+    let body = req.body;
     userModel.create(body)
-    .then(()=>res.send("User Registered")
-    .catch(()=>console.log(err))
-    )
+        .then(() => res.send("User Registered"))
+        .catch((err) => console.log(err))
+
 })
-app.get("/users",(req,res)=>{
+app.get("/users", (req, res) => {
     userModel.find()
-    .then((data)=>res.send(data))
-    .catch((err)=>console.log(err))
+        .then((data) => res.send(data))
+        .catch((err) => console.log(err))
 })
 
 
 mongoose.connect(process.env.MONGODB_URI)
-.then(()=>{
-    console.log("MongoDB connected successfully");
-})
-.catch((err)=>{
-    console.log(err);
-})
+    .then(() => {
+        console.log("MongoDB connected successfully");
+    })
+    .catch((err) => {
+        console.log(err);
+    })
 
-app.listen(process.env.port,()=>{
+app.listen(process.env.port, () => {
     console.log(`Server is running on port 3000`);
 }
 );
