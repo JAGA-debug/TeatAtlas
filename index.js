@@ -3,6 +3,8 @@ const mongoose = require('mongoose');
 require('dotenv').config();
 
 let app = express();
+app.use(express.json());
+
 let userSchema = mongoose.Schema({
     name: {
         type: String,
