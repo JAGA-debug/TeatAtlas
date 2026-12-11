@@ -23,11 +23,6 @@ let userSchema = mongoose.Schema({
         type: String,
         required: [true, "Password is missing"]
     },
-    role: {
-        type: String,
-        required: [true, "Role is missing"],
-        enum: ["user", "admin"]
-    }
 }, { timestamps: true });
 
 let userModel = mongoose.model("users",userSchema);
